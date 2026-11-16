@@ -17,6 +17,7 @@
 #include <string>
 #include <vector>
 
+#include <l4/bid_config.h>
 #include <l4/libloader/elf>
 #include <l4/libloader/remote_mem>
 #include <l4/libloader/loader>
@@ -45,7 +46,7 @@ class L4re_app_model
 {
   enum
   {
-#ifdef ARCH_mips
+#ifdef __mips__
     Utcb_area_start        = 0x73000000, // this needs to be lower on MIPS
 #else
     Utcb_area_start        = 0xb3000000,
