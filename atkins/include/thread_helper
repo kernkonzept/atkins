@@ -66,11 +66,11 @@ setup_pthread(pthread_t *thr, void *(*fptr)(void *), void *args = nullptr,
     L4Re::chksys(-L4_ENOMEM, "Initializing pthread attributes.");
 
   if (!run)
-      pattr.create_flags |= PTHREAD_L4_ATTR_NO_START;
+    pthread_attr_setcreatesuspend_np(&pattr);
 
   err = pthread_create(thr, &pattr, fptr, args);
   if (err)
-      L4Re::chksys(-L4_EAGAIN, "Creating pthread.");
+    L4Re::chksys(-L4_EAGAIN, "Creating pthread.");
 
   err = pthread_attr_destroy(&pattr);
   if (L4_UNLIKELY(err))
